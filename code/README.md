@@ -112,6 +112,7 @@ conformal towers (`chain_lorentz.py`), and the exact horizon entropy count (`gol
 | **SPT-3G D1 (SPTlite) + candl priors**, −2lnL | 157.2 (H₀ 66.5, Ω_m 0.327, n_s 0.947) | 165.3 (H₀ 66.2) | model +8.1 |
 | SPT-3G D1 + DESI DR2 BAO + SN, joint | 175.1 (H₀ 68.3, Ω_m 0.301) | 180.2 (H₀ 66.2) | **model +5.1** — vs +32 (Planck) and +13 (ACT): the verdict is Planck-driven |
 | Laplace evidence, Planck + BAO + SN (flat priors over fit bounds) | occam −24.7 nats; χ²_min 1022.80 | occam −19.6 nats; χ²_min 1054.64 | ln B = −10.8 (2 ln B = −21.5) against the model after a 5.2-nat Occam credit |
+| **emcee joint Planck + BAO + SN** (2500 steps; ~5τ burn-in) | best χ² 1022.996; H₀ 68.32 ± 0.28; Ω_m 0.302 ± 0.004; n_s 0.970 ± 0.003 | best χ² 1054.857; H₀ **66.52 ± 0.07**; ω_b 0.02279 ± 0.00011 | Δχ² = +31.9 confirms optimizer; Laplace H₀ pin holds; model corner ≈ SPT-3G's own ΛCDM H₀ (66.66 ± 0.60) |
 | ISW–galaxy amplitude at the Quaia bins (z̄ 0.97 / 2.10) | 1 / 1 | 1.21 / 1.33 (inflow branch 0.97 / 0.62) | measured 1.19 ± 0.56 / 2.86 ± 1.62: χ² 0.9 (model) vs 1.4 (ΛCDM) vs 2.1 (inflow); consistent, direction right, not decisive |
 
 Retractions kept visible on the site: sustained-accretion lockstep (Aug 2026); r_d ≈ 145 Mpc reading (retracted within a day);
@@ -119,7 +120,7 @@ G₂ as Lagrangian symmetry (Sept 2026); octonion non-associativity as the sourc
 
 ## Known limitations of these analyses
 
-- Optimizations, not MCMC; likelihood values at best fit only. Nelder–Mead convergence tolerance ~0.02–0.05.
+- Most rows are maximum-likelihood optimizations (Nelder–Mead tolerance ~0.02–0.05). The joint Planck block also has a Laplace evidence and emcee posteriors (see rows above); full nested-sampling evidence is not yet computed.
 - Plik-lite and ACT-lite are foreground-marginalized ("lite") likelihoods.
 - BAO and SN blocks are Gaussian compressions; DESI DR2 central values are as tabulated in the scripts.
 - RSD compilation uses diagonal errors (BOSS/WiggleZ covariances ignored).
