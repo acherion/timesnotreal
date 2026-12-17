@@ -1,0 +1,10 @@
+{
+  "protocol": "d5af8c5f4ebba99c3d7da5d21007c57f9130a1ca",
+  "noise_sha256": "3f4b1bd706321ea7ff9e1f5e3946488f141e21b08d838659f6fd7f748120b775",
+  "training_windows": 0,
+  "calibration_catalogs": 0,
+  "validation_catalogs": 0,
+  "on_source": "closed",
+  "power_pass": false,
+  "reason": "insufficient clean windows"
+}

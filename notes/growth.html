@@ -30,6 +30,7 @@
   <h1>Structure growth, S<sub>8</sub> and the ISW effect &mdash; the record</h1>
   <p class="tagline">Notebook page of <a href="../index.html">There Is No Such Thing as Time</a></p>
 </header>
+<div class="callout"><strong>16 December update:</strong> The original bracket used a different normalization. <a href="#clock-growth">Growth at the matched fits</a> is not fixed by the partition alone.</div>
 <div class="notebook-note"><p style="margin:0">How the S<sub>8</sub> bracket was stated and how the 2026 lensing, CMB-lensing and bispectrum results landed around it; the ISW cross-correlation prediction and the first Quaia data; and the qualitative dark-matter discriminators.</p><p style="margin:0.5rem 0 0">Entries below are the dated passages formerly on the main page, moved here verbatim in the October 2026 restructure. Their internal references to &ldquo;Part II&rdquo;, &ldquo;Part IV&rdquo;, &ldquo;above&rdquo; or &ldquo;below&rdquo; refer to the main page as it stood when they were written; retracted statements are kept with their corrections, as the <a href="../index.html#register">register</a> requires.</p></div>
 <section>
 <h2 id="s8">S<sub>8</sub>: the bracket, the tiers, and the bispectrum headwind (July&ndash;October 2026)</h2>
@@ -47,6 +48,25 @@
 <section>
 <h2 id="darkmatter">Dark matter as imprint: the three classical discriminators (August 2026)</h2>
 <p><strong>The dark sector faces its three classical discriminators (August 2026).</strong> Dark matter in this model is not a particle: it is the accumulated structural influence of prior recursion frames &mdash; a gravitational imprint that gravitates, and thereby re-sources itself. Any non-particle dark-matter story must survive three observations that have killed most of its predecessors, so the confrontation is recorded here honestly. <em>(i) Direct detection:</em> a gravitational-only imprint predicts that LZ, XENONnT, and PandaX must return null results <em>forever</em> &mdash; every terminal exposure is a rolling falsifier this model wants null. Nulls to date: consistent. A confirmed particle detection accounting for &Omega;<sub>DM</sub> would falsify the partition story outright. <em>(ii) The Bullet Cluster:</em> because the imprint gravitates and re-sources itself, it behaves dynamically as a collisionless, self-gravitating component &mdash; in a cluster collision it sails through with the galaxies while the gas shocks and stalls, reproducing the observed separation between the lensing mass and the X-ray gas. This is the observation that killed most &ldquo;modified gravity instead of dark matter&rdquo; proposals; a self-propagating imprint passes it for the same reason particle dark matter does. <em>(iii) Galaxies without dark matter (NGC&thinsp;1052-DF2/DF4):</em> a structure assembled recently from tidally stripped material carries a thin accumulated history &mdash; young debris hosts little imprint. Dark-matter-poor galaxies are therefore expected precisely where astronomers find them: in diffuse dwarfs of plausible tidal origin. Honesty label: (ii) and (iii) are qualitative consistency arguments, not simulations &mdash; a quantitative treatment of imprint dynamics in structure formation is open. But the sign pattern &mdash; collisionless behavior, history-dependence, gravitational-only coupling &mdash; is forced by the mechanism, not fitted to the tests.</p>
+</section>
+<section>
+  <h2 id="clock-growth">What changes when each clock fits its own amplitude? (16 December 2026)</h2>
+  <p>The original 0.802 estimate held the primordial amplitude and other inputs fixed. In the December fits the primordial amplitude, reionization optical depth, Hubble rate and Planck calibration are fitted. S<sub>8</sub> is a derived present-day amplitude, not three different physical constants at three probe redshifts. A shear survey&rsquo;s reported &Lambda;CDM inference cannot simply be used as a likelihood for another cosmology.</p>
+  <table>
+    <caption>Predictions at fixed Planck + DESI DR2 + DES-Dovekie best fits, not new observations</caption>
+    <thead><tr><th>History</th><th>S<sub>8</sub> today</th><th>f&sigma;<sub>8</sub>(1)</th><th>D<sub>M</sub>/D<sub>H</sub> at z = 1</th></tr></thead>
+    <tbody>
+      <tr><td>Flat &Lambda;CDM</td><td>0.808</td><td>0.4293</td><td>1.3600</td></tr>
+      <tr><td>Original clock</td><td>0.771</td><td>0.3977</td><td>1.3699</td></tr>
+      <tr><td>Boundary only</td><td>0.824</td><td>0.4313</td><td>1.3669</td></tr>
+      <tr><td>Conformal time</td><td>0.803</td><td>0.4175</td><td>1.3694</td></tr>
+      <tr><td>Empty at birth</td><td>0.828</td><td>0.4356</td><td>1.3554</td></tr>
+      <tr><td>Free CPL</td><td>0.827</td><td>0.4361</td><td>1.3483</td></tr>
+    </tbody>
+  </table>
+  <p>The fading-source alternative loses the original low-growth prediction. Its growth at z = 1 is very close to the flexible CPL fit, even though their equations of state differ. The distance ratio cancels the sound-horizon calibration; it differs by only about 0.5% between these last two curves. A useful next test is the full redshift dependence of these observables with new data and their covariance, without fitting the fading time again.</p>
+  <p>The old ISW calculation compared approximate source terms at fixed Planck parameters, not survey-windowed cross-spectra at the new fits. The <a href="https://arxiv.org/abs/2607.22461">Quaia analysis</a> was public in July before the <a href="https://github.com/acherion/timesnotreal/commit/86c5e34">September prediction</a>. That comparison is retrospective; its broad errors do not establish a rising trend or select a branch. The planned CMB-S4 project <a href="https://cmb-s4.org/">lost support in July 2025</a>, so it should not be counted as a scheduled test.</p>
+  <p class="rec"><a href="../code/cosmology_likelihood/clock_targets.json">Nine-redshift targets</a> &middot; <a href="../code/cosmology_likelihood/clock_targets.py">Calculation</a> &middot; <a href="squeeze.html#partition">Likelihoods and controls</a>. The table gives point predictions, not posterior uncertainty bands.</p>
 </section>
 <footer style="color: var(--muted); font-size: 0.85rem; margin-top: 3rem;">
   <p><a href="../index.html">Main page</a> &middot; <a href="../index.html#ledger">Ledger</a> &middot; <a href="../index.html#register">Corrections</a> &middot; <a href="../changelog.html">Changelog</a> &middot; <a href="https://github.com/acherion/timesnotreal/tree/master/code">Code</a></p>

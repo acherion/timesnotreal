@@ -1,19 +1,157 @@
 # Reproducibility package — timesnotreal.com
 
-This directory contains the analysis scripts behind the quantitative claims on the site,
-including the ones that came out against the model. Everything here is runnable with public
-data and open-source codes. Results are maximum-likelihood optimizations (Nelder–Mead), not
-posterior samples, unless stated.
+Start with the **16 December 2026** calculations below. Earlier scripts are historical:
+“locked” then meant fixed total matter and tilt, **not fixed ordinary matter**, and their SN
+block generated a curve from a single ΛCDM constraint. Neither the November posterior nor
+the old Laplace evidence describes the current fits. Some older scripts also require local
+intermediate products. The [archive](../notes/archive.html#november-ledger) preserves the old claims.
 
-## The model in ten lines (what the scripts assume)
+## December 2026 — four experiments
 
-- Two structural inputs: the golden ratio φ and d = 2 (EM polarizations). No free cosmological parameters.
+The [clock definitions](../notes/dark-energy.html#clocks), [matched fits](../notes/squeeze.html#partition),
+[source tests](../notes/squeeze.html#arrival), [field calculation](../notes/horizon-code.html#fano-fields)
+and [sensitivity record](../notes/ringdown.html#o4c) give the interpretation. All reported
+cosmological fit differences are **exploratory minima**, not detection significances or Bayes
+factors. Use the JSON contributions, not absolute scores from different data selections.
+
+### Setup
+
+Python 3.12; versions used: NumPy 2.5.0, SciPy 1.18.0, CAMB 2.0.3, Cobaya 3.6.2,
+SymPy 1.14.0, h5py 3.16.0, requests 2.34.2. Install the Planck likelihood data using
+the command in Environment below and set `COBAYA_PACKAGES_PATH` to its **absolute**
+directory, or supply `--packages PATH`. The ACT/SPT transfer check additionally uses
+`act_dr6_cmbonly`, `candl-like` 2.2.0 and `spt_candl_data`. The old-chain audit alone
+requires `emcee` 3.1.6 and an existing chain. For a workstation start with 4 OpenMP
+threads and 1 OpenBLAS thread per process. Run the following in `cosmology_likelihood/`.
+
+`measured.py` reads the four pinned Git blobs via the GitHub CLI (`gh api`), verifies
+their blob hashes and keeps the data in memory. Alternatively pass `--data PATH` containing
+the original bytes of `DES-Dovekie_HD.csv` and `STAT+SYS.npz` from
+[DES-Dovekie](https://github.com/des-science/DES-SN5YR/tree/c9a4fcafc4cbd19bd750dee47fc76194a45c181f/4_DISTANCES_COVMAT)
+and `desi_gaussian_bao_ALL_GCcomb_{mean,cov}.txt` from
+[DESI DR2](https://github.com/CobayaSampler/bao_data/tree/bb0c1c9009dc76d1391300e169e8df38fd1096db/desi_bao_dr2).
+Do not convert line endings. The SN file uses SNANA whitespace, not literal CSV separators.
+We use `zHD` for the distance and `(1+zHEL)` in the luminosity factor, project out the
+constant magnitude with the supplied **precision** matrix, and omit its common log constant.
+BAO quantities follow the release's per-row labels, including the reversed Lyα pair.
+
+### 1. Composition and clocks
+
+```text
+python -B clock_fit.py late lcdm original free boundary proper conformal equality
+python -B clock_fit.py late lcdm original free boundary --drop-lrg2
+python -B clock_fit.py planck free boundary original conformal equality lcdm
+python -B clock_fit.py joint lcdm partial cpl
+python -B clock_fit.py joint boundary original free conformal equality
+python -B clock_fit.py joint proper
+```
+
+Append `--out NAME.json` to save an optimization. The corresponding result files
+are `late_clocks`, `late_no_lrg2`, `planck_clocks`, `joint_controls`, `joint_clocks`
+and `joint_proper`. `late` profiles out the BAO scale and SN magnitude independently;
+H₀=67.5 there is a reference for converting times, not a measurement. `planck` uses
+Plik-lite TT/TE/EE and low TT/EE with A_planck = 1 ± 0.0025. `joint` adds the actual
+distances with CAMB's r_drag. Every block reports omitted scores too; only the named
+blocks enter `total`. No separate CMB lensing reconstruction or growth likelihood.
+
+`clock_models.py` uses CAMB's photon and neutrino background. Ω_b and Ω_m are fixed
+shares of the non-radiation budget with one 0.06 eV massive neutrino counted in Ω_m;
+`--rounded` instead uses the previous 0.312, 0.9656 and mν/93.14 convention.
+Only `partial` floats baryons at fixed total matter. The fully constrained fits vary
+H₀, ln(10¹⁰A_s), τ and calibration; `amp` is a transformed numerical coordinate,
+not another parameter. `original` uses 0.133/E, `proper` solves the integrated budget
+exactly, `boundary` has no drain, `conformal` counts conformal time and `equality`
+front-loads the same integrated loss. `free` fits a signed C; use `--rate` for slices.
+
+### 2. Arrivals, compensation and prediction checks
+
+```text
+python -B clock_fit.py joint fading switch
+python -B clock_fit.py joint fading switch --fraction 0.5 --wide-seeds
+python -B clock_fit.py joint fading switch --fraction 0.9999 --wide-seeds
+python -B clock_fit.py joint empty
+python -B clock_fit.py joint empty-open --maxfev 1400
+python -B clock_fit.py joint balanced-fading balanced-switch
+python -B clock_fit.py joint balanced-switch balanced-fading --refine 2 --wide-seeds
+python -B clock_fit.py joint early-fading early-switch --wide-seeds
+python -B clock_fit.py late empty fading switch cpl
+python -B clock_fit.py joint fading switch lcdm --drop-lrg2 --wide-seeds
+python -B clock_fit.py joint empty boundary --drop-lrg2
+python -B clock_fit.py planck-bao lcdm empty boundary
+python -B clock_fit.py planck-sn lcdm empty boundary
+```
+
+Outputs in order: `joint_inflow`, `joint_half`, `joint_limit`, `joint_empty`,
+`joint_unlocked`, `joint_balanced`, `joint_balance_check`, `joint_early`,
+`late_alternatives`, `joint_no_lrg2`, `no_lrg2_clocks`, `predict_sn`, `predict_bao`.
+`--start` accepts a JSON object; see `settings.start` in `joint_fast_switch.json`
+and `joint_slow_fading.json` for alternate starts. The best compensated switch is
+on the lower redshift bound. A convergence flag is local, not global. The coarse
+acoustic proxy is used only to select a starting point, never added to Planck.
+
+`python -B clock_fit.py joint empty --times 3.25 3.0` and `--times 3.75 4.0`
+give `joint_short_times.json` and `joint_long_times.json`, reoptimizing all
+four nuisance/cosmological fit variables at each specified lifetime.
+`joint_empty_restart.json` uses `--refine 2` and the `settings.start` object in
+that file. These slices are not marginalized uncertainties. The original runs
+predate some optional CLI flags: missing `times`, `rate` and `fraction` mean
+unrestricted fits; the wider seed grid is identified in the commands above.
+
+F is the surviving arrival fraction today, not integrated comoving mass. F is
+searched over [0,0.99] unless profiled. The fading time is 0.4–30 Gyr; the switch
+center is z=0.03–3 with tanh width 0.012 in ln(1+z). `empty` takes F=1 analytically;
+`empty-open` also floats both matter densities and the tilt. `balanced-*` adds the
+required gross drain uniformly, `early-*` assigns its extra part to the equality clock.
+These are effective PPF fluids, not a microscopic transfer or black-hole matching theory.
+
+```text
+python -B clock_checks.py joint_controls.json joint_inflow.json joint_balanced.json --transfer
+python -B clock_checks.py joint_clocks.json --transfer
+python -B clock_checks.py joint_empty.json joint_early.json joint_limit.json joint_half.json joint_proper.json --transfer
+python -B clock_checks.py joint_fast_switch.json joint_slow_fading.json joint_balance_check.json
+python -B clock_checks.py predict_bao.json predict_sn.json joint_unlocked.json
+python -B clock_targets.py
+```
+
+`clock_checks.py` replays saved points and doubles the grid; `--transfer` fits only
+the ACT and SPT calibrations with cosmology fixed (results `transfer_inflow`,
+`transfer_clocks`, `transfer_profiles`; extra grid checks `stability_checks`).
+ACT DR6 uses theory to ℓ=9000 with the site's 1%/2% calibration penalties; SPTlite
+uses 0.36% Tcal and Ecal bounded [0.95,1.05]. No extra low-ℓ EE or τ term is added.
+Do not sum scores across overlapping skies. `clock_targets.json` contains dimensionless
+distance and linear growth predictions. `--chain PATH_TO_mcmc_model.h5` additionally
+reproduces the 44,620 post-burn-in (discard 269, no thinning) historical Ω_b values'
+summary. The HDF5 file itself is not redistributed.
+
+### 3. Scalar and Steane calculations
+
+From `horizon_code/`, run `python -B fano_dynamics.py` (do not use `-O`).
+It checks the logical supports, all 8! cubic actions, affine-plane lift, Hessian
+spectra, one-loop polynomial closure and fixed points symbolically. No horizon
+dynamics, golden coupling or gravity follows from symmetry alone.
+
+### 4. O4c recovery, with on-source data excluded
+
+From `gravitational_waves/`, run `python -B o4c_power.py`, then separately with
+`--pilot virgo` and `--pilot livingston-cw`. See [the original protocol](gravitational_waves/o4c_protocol.md)
+and [the non-qualifying pilot](gravitational_waves/o4c_pilot.md). Each run reads a
+hash-verified GWOSC release in memory or accepts `--hdf5 PATH` for an exact local copy.
+The [GWOSC discovery data](https://doi.org/10.7935/k8et-b503) are CC BY 4.0.
+Outputs: `o4c_power.json`, `o4c_virgo.json`, `o4c_livingston_cw.json`. The strict
+cut yielded no windows; pilot recovery is not an on-source null.
+
+From `code/` run `python -B -m unittest -v test_december` for offline checks including
+the independent ODE comparison, covariance handling, protocol and local site links.
+
+## Historical assumptions and runs through November 2026
+
+- Two structural inputs: the golden ratio φ and d = 2 (EM polarizations). Several cosmological parameters were fitted.
 - Extraction fraction p = 2/φ⁷ = 0.06888; recursion depth today n₀ = 2φ² = 5.236.
 - Present-day fractions: Ω_DE = (1−p)^n₀ = 0.688, Ω_DM = Ω_DE/φ² = 0.263, Ω_b = 1 − Ω_DE(3−φ) = 0.0490. **Ω_m = 0.312 is locked.**
 - Dark energy: d ln ρ_DE/dt = −3·C·H₀ with C = n₀|ln(1−p)|/(3H₀t₀) = 0.133, i.e. w(z) = −1 + 0.133/E(z),
   E = H/H₀, solved self-consistently. Never crosses −1. Matter dilutes as a⁻³ (no energy transfer).
 - Primordial tilt n_s = 1 − 1/φ⁷ = 0.9656 (fixed). Optional infrared cutoff k_min = 2.3×10⁻⁴ Mpc⁻¹.
-- Two dimensionful anchors: H₀ (or t₀) and α(m_p). 1/α(m_p) = (φ¹¹ + φ⁹ − 2φ²)/2 = 134.89 is a structured
+- Proposed anchors: H₀ (or t₀) and the dimensionless α(m_p). 1/α(m_p) = (φ¹¹ + φ⁹ − 2φ²)/2 = 134.89 is a structured
   closed form whose coefficients are **not** derived. G = (k_e e²/m_p²) α^{4φ³} is a consistency relation, 0.2% high.
 - The black-hole-interior picture (Part III.5 of the site) is an interpretive overlay; the cosmology scripts
   do not depend on it except through the k_min cutoff and the ringdown scripts.
@@ -76,7 +214,11 @@ Davies point (`davies_point.py`), Foit–Kleban line spacing (`foitkleban.py`).
 Golden-chain (Fibonacci anyon) diagonalization, central charges, ground-state energy density, momentum-resolved
 conformal towers (`chain_lorentz.py`), and the exact horizon entropy count (`goldenentropy.py`).
 
-## Results table (October 2026) — including failures
+## Historical results through November 2026 — superseded where noted above
+
+The prior labels and numerical claims below are retained for comparison, not
+current evidence. The mock H₀ split used a withdrawn ruler, the GWTC-5 damping
+comparison was retrospective, and the fixed-parameter lensing scan was not a profile.
 
 | test | ΛCDM | locked model | verdict |
 |---|---|---|---|

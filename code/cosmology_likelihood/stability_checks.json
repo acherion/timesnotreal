@@ -1,0 +1,32 @@
+[
+  {
+    "file": "joint_fast_switch.json",
+    "case": "balanced-switch",
+    "replay_error": 0.0,
+    "lrg2_at_fit": 1.066085925547874,
+    "finer_grid_delta": 0.0007242280312311777,
+    "half_width_delta": 0.9568507708686411
+  },
+  {
+    "file": "joint_slow_fading.json",
+    "case": "balanced-fading",
+    "replay_error": 0.0,
+    "lrg2_at_fit": 0.6436828944357629,
+    "finer_grid_delta": 0.0004620846875695861
+  },
+  {
+    "file": "joint_balance_check.json",
+    "case": "balanced-switch",
+    "replay_error": 0.0,
+    "lrg2_at_fit": 0.6414555714653467,
+    "finer_grid_delta": 0.00011661457074296777,
+    "half_width_delta": 0.00012118565655327984
+  },
+  {
+    "file": "joint_balance_check.json",
+    "case": "balanced-fading",
+    "replay_error": 0.0,
+    "lrg2_at_fit": 0.6413004709710428,
+    "finer_grid_delta": 0.00011669600098684896
+  }
+]
